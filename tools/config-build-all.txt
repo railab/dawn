@@ -78,6 +78,7 @@ boards/arm/stm32c0/nucleo-c092rc/configs/can_minimal
 boards/arm/stm32h7/nucleo-h743zi/configs/blinky_udp
 boards/arm/stm32h7/nucleo-h743zi/configs/blinky_serial
 boards/arm/stm32h7/nucleo-h743zi/configs/blinky_modbus_tcp
+boards/arm/stm32h7/portenta-h7/configs/udp
 
 boards/arm/stm32f4/stm32f4discovery/configs/serial
 boards/arm/stm32f4/stm32f4discovery/configs/modbus_rtu
