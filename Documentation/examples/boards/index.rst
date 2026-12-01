@@ -15,6 +15,7 @@ experimental, or placeholder configurations.
    ST Nucleo C092RC <nucleo-c092rc>
    ST Nucleo C071RB <nucleo-c071rb>
    ST Nucleo H743ZI <nucleo-h743zi>
+   Arduino Portenta Machine Control <portenta-h7>
    ST STM32F4 Discovery <stm32f4discovery>
    Nordic nRF52840-DK <nrf52840-dk>
    Nordic nRF5340-DK <nrf5340-dk>
@@ -33,7 +34,6 @@ Ideas for later
 - nRF52840-dongle
 - SensorTile
 - Arduino Sense BLE Nano
-- Arduino Portenta
 - Something for low power
 - Something from Espressif
 - Power Profiler Kit II

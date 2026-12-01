@@ -1,0 +1,330 @@
+metadata:
+  title: Portenta Machine Control UDP Demo
+  version: '1.0'
+  description: >
+    Exposes the Portenta Machine Control I/O over UDP: digital outputs and
+    inputs, programmable DIO 0, analog inputs and outputs, encoders,
+    PT100 probes, battery gauge, system information and reset.
+  os_required:
+  - udp
+  - /dev/adc0
+  - /dev/adc1
+  - /dev/pwm0
+  - /dev/pwm1
+  - /dev/qe0
+  - /dev/qe1
+  - /dev/batt0
+  - /dev/uorb/sensor_temp0
+  - /dev/uorb/sensor_temp1
+  - /dev/uorb/sensor_temp2
+  - /dev/gpio0
+  - /dev/gpio10
+  - /dev/gpio18
+  - /dev/gpio30
+ios:
+- &do0
+  id: do0
+  type: gpo
+  dtype: bool
+  config:
+    device: 0
+- &do1
+  id: do1
+  type: gpo
+  dtype: bool
+  config:
+    device: 1
+- &do2
+  id: do2
+  type: gpo
+  dtype: bool
+  config:
+    device: 2
+- &do3
+  id: do3
+  type: gpo
+  dtype: bool
+  config:
+    device: 3
+- &do4
+  id: do4
+  type: gpo
+  dtype: bool
+  config:
+    device: 4
+- &do5
+  id: do5
+  type: gpo
+  dtype: bool
+  config:
+    device: 5
+- &do6
+  id: do6
+  type: gpo
+  dtype: bool
+  config:
+    device: 6
+- &do7
+  id: do7
+  type: gpo
+  dtype: bool
+  config:
+    device: 7
+- &din0
+  id: din0
+  type: gpi
+  dtype: bool
+  config:
+    device: 10
+- &din1
+  id: din1
+  type: gpi
+  dtype: bool
+  config:
+    device: 11
+- &din2
+  id: din2
+  type: gpi
+  dtype: bool
+  config:
+    device: 12
+- &din3
+  id: din3
+  type: gpi
+  dtype: bool
+  config:
+    device: 13
+- &din4
+  id: din4
+  type: gpi
+  dtype: bool
+  config:
+    device: 14
+- &din5
+  id: din5
+  type: gpi
+  dtype: bool
+  config:
+    device: 15
+- &din6
+  id: din6
+  type: gpi
+  dtype: bool
+  config:
+    device: 16
+- &din7
+  id: din7
+  type: gpi
+  dtype: bool
+  config:
+    device: 17
+- &pdout0
+  id: pdout0
+  type: gpo
+  dtype: bool
+  config:
+    device: 18
+- &pdin0
+  id: pdin0
+  type: gpi
+  dtype: bool
+  config:
+    device: 30
+- &ai0
+  id: ai0
+  type: adc_fetch
+  dtype: int32
+  config:
+    device: 0
+- &ai1
+  id: ai1
+  type: adc_fetch
+  dtype: int32
+  config:
+    device: 1
+- &ao0
+  id: ao0
+  type: pwm
+  dtype: uint32
+  config:
+    device: 0
+- &ao1
+  id: ao1
+  type: pwm
+  dtype: uint32
+  config:
+    device: 1
+- &enc0
+  id: enc0
+  type: encoder
+  dtype: int32
+  config:
+    device: 0
+- &enc1
+  id: enc1
+  type: encoder
+  dtype: int32
+  config:
+    device: 1
+# 2-wire PT100 probes.  The lead and multiplexer resistance is not
+# compensated by the driver: each probe has an adjust program with a
+# calibration offset, writable at run time through its config IO.
+- &rtd0_raw
+  id: rtd0_raw
+  type: sensor
+  dtype: float
+  subtype: temp
+  config:
+    device: 0
+- &rtd0
+  id: rtd0
+  type: virt
+  dtype: float
+- &rtd0_offset
+  id: rtd0_offset
+  type: config
+  dtype: float
+  rw: true
+  config:
+    objid_ref: rtd0_adjust
+    objcfg_ref: params
+    offset: 0
+    size: 1
+- &rtd1_raw
+  id: rtd1_raw
+  type: sensor
+  dtype: float
+  subtype: temp
+  config:
+    device: 1
+- &rtd1
+  id: rtd1
+  type: virt
+  dtype: float
+- &rtd1_offset
+  id: rtd1_offset
+  type: config
+  dtype: float
+  rw: true
+  config:
+    objid_ref: rtd1_adjust
+    objcfg_ref: params
+    offset: 0
+    size: 1
+- &rtd2_raw
+  id: rtd2_raw
+  type: sensor
+  dtype: float
+  subtype: temp
+  config:
+    device: 2
+- &rtd2
+  id: rtd2
+  type: virt
+  dtype: float
+- &rtd2_offset
+  id: rtd2_offset
+  type: config
+  dtype: float
+  rw: true
+  config:
+    objid_ref: rtd2_adjust
+    objcfg_ref: params
+    offset: 0
+    size: 1
+- &batt_mv
+  id: batt_mv
+  type: batt_volt
+  dtype: uint32
+  config:
+    device: 0
+- &batt_pct
+  id: batt_pct
+  type: batt_soc
+  dtype: uint32
+  config:
+    device: 0
+- &uptime
+  id: uptime
+  type: sysinfo
+  dtype: float
+  variant: uptime
+- &reset
+  id: reset
+  type: boardctl
+  dtype: int32
+  variant: reset
+programs:
+- id: rtd0_adjust
+  type: adjust
+  dtype: float
+  config:
+    inputs:
+    - *rtd0_raw
+    outputs:
+    - *rtd0
+    params:
+      offset: -6.0
+      scale: 1.0
+- id: rtd1_adjust
+  type: adjust
+  dtype: float
+  config:
+    inputs:
+    - *rtd1_raw
+    outputs:
+    - *rtd1
+    params:
+      offset: -6.0
+      scale: 1.0
+- id: rtd2_adjust
+  type: adjust
+  dtype: float
+  config:
+    inputs:
+    - *rtd2_raw
+    outputs:
+    - *rtd2
+    params:
+      offset: -6.0
+      scale: 1.0
+protocols:
+- id: udp_main
+  type: udp
+  bindings:
+  - *do0
+  - *do1
+  - *do2
+  - *do3
+  - *do4
+  - *do5
+  - *do6
+  - *do7
+  - *din0
+  - *din1
+  - *din2
+  - *din3
+  - *din4
+  - *din5
+  - *din6
+  - *din7
+  - *pdout0
+  - *pdin0
+  - *ai0
+  - *ai1
+  - *ao0
+  - *ao1
+  - *enc0
+  - *enc1
+  - *rtd0
+  - *rtd0_offset
+  - *rtd1
+  - *rtd1_offset
+  - *rtd2
+  - *rtd2_offset
+  - *batt_mv
+  - *batt_pct
+  - *uptime
+  - *reset
+  config:
+    port: 50000

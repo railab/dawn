@@ -1,0 +1,22 @@
+#
+# Dawn portenta-h7 Kconfig
+#
+
+config DAWN_APPS_PORTENTA-H7
+    bool "Dawn portenta-h7 application"
+    default n
+    depends on DAWN
+    ---help---
+        Enable Dawn application for portenta-h7.
+
+if DAWN_APPS_PORTENTA-H7
+
+config DAWN_APPS_PORTENTA-H7_DESC_YAML_PATH
+    string "Dawn descriptor YAML path"
+    default ""
+    depends on DAWN_APPS_PORTENTA-H7
+    ---help---
+        Path to the YAML descriptor file relative to the project root.
+
+endif # DAWN_APPS_PORTENTA-H7
+
