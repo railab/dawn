@@ -60,10 +60,7 @@ static void test_io_system_reset()
   TEST_ASSERT_EQUAL(system.getData(data, 1), -ENOTSUP);
   TEST_ASSERT_EQUAL(system.getData(data, 2), -ENOTSUP);
 
-  // Set data supported
-
-  data(0) = 1;
-  TEST_ASSERT_EQUAL(system.setData(data), OK);
+  // No write: the simulator board_reset() restarts the simulator
 }
 
 //***************************************************************************

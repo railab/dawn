@@ -17,7 +17,9 @@
  * Public Functions
  ****************************************************************************/
 
-#ifdef CONFIG_BOARDCTL_RESET
+/* The simulator has its own board_reset() */
+
+#if defined(CONFIG_BOARDCTL_RESET) && !defined(CONFIG_ARCH_SIM)
 /****************************************************************************
  * Name: board_reset
  *
