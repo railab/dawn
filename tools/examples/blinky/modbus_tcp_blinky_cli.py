@@ -163,9 +163,6 @@ def decode_binding(binding: ModbusBinding, response: Any) -> tuple[Any, str | No
     if not registers:
         return None, "No registers"
 
-    if len(registers) > 1:
-        registers = list(reversed(registers))
-
     try:
         return value_from_registers(binding.dtype, registers), None
     except Exception:
@@ -306,9 +303,6 @@ class BlinkyModbusTcp:
                 registers = registers_from_value(binding.dtype, value)
             except Exception:
                 return False
-
-            if len(registers) > 1:
-                registers = list(reversed(registers))
 
             response = self._call(
                 "write_registers", addr, registers, device_id=self.unit
