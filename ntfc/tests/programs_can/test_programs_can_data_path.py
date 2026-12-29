@@ -233,7 +233,8 @@ def _check_programs_sum_and_avg_can(can_sock, node_id):
 
     assert count_2 > count_1
     assert sum_2 != sum_1
-    assert 0 < avg_2 <= sum_2
+    # The uint32 sum wraps, so it can be lower than the average.
+    assert avg_2 > 0
     assert min_2 <= avg_2 <= max_2
 
 
