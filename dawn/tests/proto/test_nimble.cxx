@@ -334,6 +334,18 @@ static void test_proto_nimbleprph_cmn_no_thread(void)
 }
 
 //***************************************************************************
+// Description: 1000 hPa is sent as 1000000 in the 0.1 Pa units of the
+// Pressure characteristic.
+//***************************************************************************
+
+static void test_proto_nimbleprph_pressure_scale(void)
+{
+  float scale = IProtoNimblePrphCb::charScaleGet(IProtoNimblePrphCb::UUID16_PRESS);
+
+  TEST_ASSERT_EQUAL(1000000, static_cast<uint32_t>(1000.0f * scale));
+}
+
+//***************************************************************************
 // Description: DIS service alone runs its lifecycle (start -> hasThread ->
 // stop).
 //***************************************************************************
@@ -628,6 +640,7 @@ extern "C"
     UNITY_BEGIN();
 
     DAWN_RUN_TEST(test_proto_nimbleprph_cmn_no_thread);
+    DAWN_RUN_TEST(test_proto_nimbleprph_pressure_scale);
     DAWN_RUN_TEST(test_proto_nimbleprph_dis_lifecycle);
     DAWN_RUN_TEST(test_proto_nimbleprph_bas_lifecycle);
     DAWN_RUN_TEST(test_proto_nimbleprph_aios_lifecycle);

@@ -145,7 +145,7 @@ ios:
   type: dummy_notify
   dtype: float
   config:
-    init_value: 101325.0
+    init_value: 1013.25
     interval_us: 20000
 - &id_ess_gas
   id: ess_gas
@@ -263,7 +263,7 @@ ios:
   type: dummy_notify
   dtype: float
   config:
-    init_value: 100000.0
+    init_value: 1000.0
     interval_us: 20000
 - &id_imds_gas
   id: imds_gas
@@ -360,8 +360,8 @@ protocols:
           metadata:
             user_description: "ESS pressure"
             valid_range:
-              min: 8000000
-              max: 12000000
+              min: 800000
+              max: 1200000
         - type: gas_resistance
           data: *id_ess_gas
       imds:

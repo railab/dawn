@@ -380,7 +380,7 @@ public:
 
     {UUID16_HUM, 100.0f},         /** Humidity: 0.01% units */
 
-    {UUID16_PRESS, 100.0f},       /** Pressure: 1 Pa units */
+    {UUID16_PRESS, 1000.0f},      /** Pressure: IO hPa -> 0.1 Pa units */
 
     {UUID16_RESISTANCE, 1.0f},    /** Resistance: 1 kilohm units (no scaling) */
 
