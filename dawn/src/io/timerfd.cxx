@@ -30,7 +30,10 @@ int CIOTimerfd::timfd_init()
 
   if (interval > 0)
     {
-      fd = timerfd_create(CLOCK_MONOTONIC, 0);
+      // Non-blocking: a stop between poll() and timfd_ack() clears the
+      // expiration and a blocking read would never return.
+
+      fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);
       if (fd < 0)
         {
           DAWNERR("timerfd_create failed errno=%d\n", errno);

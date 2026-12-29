@@ -93,6 +93,27 @@ static void test_io_dummy_notify_init_u64()
   TEST_ASSERT_EQUAL(OK, dummy.stop());
 }
 
+//***************************************************************************
+// Description: reading a stopped interval IO does not block; the notifier
+// thread does it when the IO stops between poll() and getData().
+//***************************************************************************
+
+static void test_io_dummy_notify_read_after_stop()
+{
+  CDescObject desc(g_cfg_dummy_notify);
+  CIODummyNotify dummy(desc);
+  io_sdata_t<uint32_t, 3> data;
+
+  TEST_ASSERT_EQUAL(OK, dummy.configure());
+  TEST_ASSERT_EQUAL(OK, dummy.init());
+  TEST_ASSERT_EQUAL(OK, dummy.start());
+  usleep(60000);
+  TEST_ASSERT_EQUAL(OK, dummy.stop());
+
+  TEST_ASSERT_EQUAL(OK, dummy.getData(data, 1));
+  TEST_ASSERT_EQUAL(7, data(0, 0));
+}
+
 extern "C"
 {
   int test_io_dummy_notify()
@@ -101,6 +122,7 @@ extern "C"
 
     DAWN_RUN_TEST(test_io_dummy_notify_init);
     DAWN_RUN_TEST(test_io_dummy_notify_init_u64);
+    DAWN_RUN_TEST(test_io_dummy_notify_read_after_stop);
 
     return UNITY_END();
   }
