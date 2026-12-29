@@ -93,7 +93,7 @@ Magnetic Field      float, microtesla (uT), scale = 1      not yet supported in 
 Orientation         float, degree, scale = 1               not yet supported in Dawn
 Gyroscope           float, radians/second, scale = 1       not yet supported in Dawn
 Light               float, lux, scale = 1                  uint24, lux, scale = 0.01
-Barometer           float, hectopascal (hPa), scale = 1    uint32, pascal (Pa), scale = 1
+Barometer           float, hectopascal (hPa), scale = 1    uint32, pascal (Pa), scale = 0.1
 Temperature         float, degrees Celsius, scale = 1      sint16, degrees Celsius, scale = 0.01
 Proximity           float, centimeters, scale = 1          not yet supported in Dawn
 RGB                 float, percentage, scale = 1           not yet supported in Dawn

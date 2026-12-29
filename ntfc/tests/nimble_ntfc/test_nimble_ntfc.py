@@ -106,11 +106,11 @@ EXPECTED_VALUES = {
     "aios_analog": 1.5,
     "ess_humidity": 55.5,
     "ess_temperature": 23.25,
-    "ess_pressure": 101325.0,
+    "ess_pressure": 1013.25,
     "ess_gas": 12345.0,
     "imds_humidity": 60.0,
     "imds_temperature": 25.5,
-    "imds_pressure": 100000.0,
+    "imds_pressure": 1000.0,
     "imds_gas": 22222.0,
 }
 
