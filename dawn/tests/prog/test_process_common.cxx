@@ -24,7 +24,7 @@ uint32_t g_cfg_process_dummy1[] = {
   8,
   9,
   CIODummyNotify::cfgInterval(false),
-  5000,
+  PROCESS_NOTIFY_INTERVAL_US,
 };
 
 uint32_t g_cfg_process_virt1[] = {
@@ -49,7 +49,7 @@ uint32_t g_cfg_process_dummy2[] = {
   8,
   9,
   CIODummyNotify::cfgInterval(false),
-  5000,
+  PROCESS_NOTIFY_INTERVAL_US,
 };
 
 uint32_t g_cfg_process_virt2[] = {

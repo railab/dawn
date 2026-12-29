@@ -12,6 +12,10 @@
 
 using namespace dawn;
 
+// Covers several source intervals, also with the tick rounding
+
+#define NOTIFY_WAIT_US 50000
+
 static constexpr auto REDIRECT_SRC1 = CIODummyNotify::objectId(SObjectId::DTYPE_INT32, false, 0);
 static constexpr auto REDIRECT_SRC2 = CIODummyNotify::objectId(SObjectId::DTYPE_INT32, false, 2);
 static constexpr auto REDIRECT_DST1 = CIODummy::objectId(SObjectId::DTYPE_INT32, false, 101);
@@ -112,7 +116,7 @@ static void test_prog_redirect_forward_zero()
   src_data(0) = 0;
   TEST_ASSERT_EQUAL(OK, src1.setData(src_data));
   TEST_ASSERT_EQUAL(OK, src2.setData(src_data));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, out1.getData(data1, 1));
   TEST_ASSERT_EQUAL(OK, out2.getData(data2, 1));
@@ -145,7 +149,7 @@ static void test_prog_redirect_forward_nonzero()
   src_data(0) = 1;
   TEST_ASSERT_EQUAL(OK, src1.setData(src_data));
   TEST_ASSERT_EQUAL(OK, src2.setData(src_data));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, out1.getData(data1, 1));
   TEST_ASSERT_EQUAL(OK, out2.getData(data2, 1));

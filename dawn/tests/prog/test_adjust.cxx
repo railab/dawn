@@ -15,6 +15,10 @@
 
 using namespace dawn;
 
+// Covers several source intervals, also with the tick rounding
+
+#define NOTIFY_WAIT_US 50000
+
 static constexpr auto ADJUST_DUMMYIO1 = CIODummy::objectId(SObjectId::DTYPE_INT32, false, 0);
 static constexpr auto ADJUST_DUMMYIO2 = CIODummyNotify::objectId(SObjectId::DTYPE_INT32, false, 0);
 static constexpr auto ADJUST_DUMMYIO3 = CIODummy::objectId(SObjectId::DTYPE_FLOAT, false, 3);
@@ -670,14 +674,14 @@ static void test_prog_adjust_write_through_generic_output()
 
   srcData(0, 0) = 10;
   TEST_ASSERT_EQUAL(OK, src.setData(srcData));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, out.getData(outData, 1));
   TEST_ASSERT_EQUAL(23, outData(0));
 
   srcData(0, 0) = 4;
   TEST_ASSERT_EQUAL(OK, src.setData(srcData));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, out.getData(outData, 1));
   TEST_ASSERT_EQUAL(11, outData(0));
@@ -716,7 +720,7 @@ static void test_prog_adjust_notify_uint32_identity()
       src_data(i, 0) = i;
     }
   TEST_ASSERT_EQUAL(OK, src.setData(src_data));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, src.stop());
   TEST_ASSERT_EQUAL(OK, notifier.stop());
@@ -752,7 +756,7 @@ static void test_prog_adjust_notify_float_scale_offset()
       src_data(i, 0) = i;
     }
   TEST_ASSERT_EQUAL(OK, src.setData(src_data));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, src.stop());
   TEST_ASSERT_EQUAL(OK, notifier.stop());
@@ -788,7 +792,7 @@ static void test_prog_adjust_notify_b16_scale_offset()
       src_data(i, 0) = i;
     }
   TEST_ASSERT_EQUAL(OK, src.setData(src_data));
-  usleep(2000);
+  usleep(NOTIFY_WAIT_US);
 
   TEST_ASSERT_EQUAL(OK, src.stop());
   TEST_ASSERT_EQUAL(OK, notifier.stop());

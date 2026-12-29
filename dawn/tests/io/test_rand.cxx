@@ -10,6 +10,11 @@
 
 using namespace dawn;
 
+// The first wait covers one interval, with margin for the tick rounding
+
+#define NOTIFY_INTERVAL_US 50000
+#define NOTIFY_WAIT_US     80000
+
 static uint32_t g_cfg_rand_fetch_u64[] = {
   CIORand::objectId(SObjectId::DTYPE_UINT64, false, 0),
   0,
@@ -24,14 +29,14 @@ static uint32_t g_cfg_rand_interval_u64[] = {
   CIORand::objectId(SObjectId::DTYPE_UINT64, false, 0),
   1,
   CIORand::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 static uint32_t g_cfg_rand_interval_u8[] = {
   CIORand::objectId(SObjectId::DTYPE_UINT8, false, 0),
   1,
   CIORand::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 // Notifier callback counters
@@ -124,10 +129,10 @@ static void test_io_rand_interval_fires_callback()
 
   TEST_ASSERT_EQUAL(0, g_callback1_cntr);
 
-  usleep(5000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(1, g_callback1_cntr);
 
-  usleep(5000);
+  usleep(NOTIFY_INTERVAL_US);
   TEST_ASSERT_EQUAL(2, g_callback1_cntr);
 
   TEST_ASSERT_EQUAL(OK, notifier.stop());
@@ -162,7 +167,7 @@ static void test_io_rand_interval_callback_isolation()
   TEST_ASSERT_EQUAL(OK, rng2.start());
   TEST_ASSERT_EQUAL(OK, notifier.start());
 
-  usleep(5000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(1, g_callback1_cntr);
   TEST_ASSERT_EQUAL(1, g_callback2_cntr);
 
