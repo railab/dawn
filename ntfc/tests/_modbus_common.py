@@ -15,7 +15,7 @@ transport-agnostic.
 
 import pytest
 from dawnpy_modbus.files import SeekableFile
-from pymodbus.pdu.file_message import FileRecord
+from pymodbus.pdu import FileRecord
 
 MAX_HOLDING_READ_REGS = 125
 
