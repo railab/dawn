@@ -22,7 +22,10 @@ static constexpr auto PROCESS_VIRTIO1 = CIOVirt::objectId(SObjectId::DTYPE_INT32
 static constexpr auto PROCESS_DUMMYIO2 = CIODummyNotify::objectId(SObjectId::DTYPE_INT32, false, 2);
 static constexpr auto PROCESS_VIRTIO2 = CIOVirt::objectId(SObjectId::DTYPE_INT32, false, 2);
 
-static constexpr useconds_t PROCESS_NOTIFY_WAIT_US = 6000;
+// The wait covers one interval, with margin for the tick rounding
+
+static constexpr useconds_t PROCESS_NOTIFY_INTERVAL_US = 50000;
+static constexpr useconds_t PROCESS_NOTIFY_WAIT_US = 80000;
 
 static inline void process_set_dummy_data(CIODummyNotify &src, int32_t base)
 {

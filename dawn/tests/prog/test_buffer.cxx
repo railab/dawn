@@ -19,15 +19,6 @@ static constexpr auto BUFFER_STAT = CIOVirt::objectId(SObjectId::DTYPE_UINT32, f
 
 static uint32_t g_cfg_buffer_src[] = {
   BUFFER_SRC,
-  2,
-  CIODummyNotify::cfgIdInitval(SObjectId::DTYPE_UINT32, true, 1),
-  0,
-  CIODummyNotify::cfgInterval(false),
-  1000,
-};
-
-static uint32_t g_cfg_buffer_src_write_notify[] = {
-  BUFFER_SRC,
   3,
   CIODummyNotify::cfgIdInitval(SObjectId::DTYPE_UINT32, true, 1),
   0,
@@ -246,7 +237,7 @@ static void test_prog_buffer_trigger_pause_resume()
 
 static void test_prog_buffer_chunk_output()
 {
-  CDescObject descSrc(g_cfg_buffer_src_write_notify);
+  CDescObject descSrc(g_cfg_buffer_src);
   CIODummyNotify src(descSrc);
   CDescObject descOut(g_cfg_buffer_out_chunk);
   CIOVirt out(descOut);

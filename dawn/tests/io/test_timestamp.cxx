@@ -16,6 +16,11 @@ using namespace dawn;
 // Description: timestampIO descriptors
 //***************************************************************************
 
+// The first wait covers one interval, with margin for the tick rounding
+
+#define NOTIFY_INTERVAL_US 50000
+#define NOTIFY_WAIT_US     80000
+
 static uint32_t g_cfg_timestamp_fetch_u64[] = {
   CIOTimestamp::objectId(SObjectId::DTYPE_UINT64, false, 0),
   0,
@@ -30,14 +35,14 @@ static uint32_t g_cfg_timestamp_interval_u64[] = {
   CIOTimestamp::objectId(SObjectId::DTYPE_UINT64, false, 0),
   1,
   CIOTimestamp::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 static uint32_t g_cfg_timestamp_interval_u32[] = {
   CIOTimestamp::objectId(SObjectId::DTYPE_UINT32, false, 0),
   1,
   CIOTimestamp::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 // Notifier callback counters
@@ -132,10 +137,10 @@ static void test_io_timestamp_interval_fires_callback()
 
   TEST_ASSERT_EQUAL(0, g_callback1_cntr);
 
-  usleep(5000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(1, g_callback1_cntr);
 
-  usleep(5000);
+  usleep(NOTIFY_INTERVAL_US);
   TEST_ASSERT_EQUAL(2, g_callback1_cntr);
 
   TEST_ASSERT_EQUAL(OK, notifier.stop());
@@ -170,7 +175,7 @@ static void test_io_timestamp_interval_callback_isolation()
   TEST_ASSERT_EQUAL(OK, ts2.start());
   TEST_ASSERT_EQUAL(OK, notifier.start());
 
-  usleep(5000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(1, g_callback1_cntr);
   TEST_ASSERT_EQUAL(1, g_callback2_cntr);
 

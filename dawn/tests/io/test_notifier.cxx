@@ -13,6 +13,11 @@
 
 using namespace dawn;
 
+// The wait covers one interval, with margin for the tick rounding
+
+#define NOTIFY_INTERVAL_US 50000
+#define NOTIFY_WAIT_US     80000
+
 static uint32_t g_cfg_valid_io1[] = {CIOMockCommon::objectId(0), 0};
 
 static uint32_t g_cfg_valid_io2[] = {
@@ -21,7 +26,7 @@ static uint32_t g_cfg_valid_io2[] = {
   CIODummyNotify::cfgIdInitval(SObjectId::DTYPE_INT8, true, 1),
   0,
   CIODummyNotify::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 static uint32_t g_cfg_valid_io3[] = {
@@ -30,7 +35,7 @@ static uint32_t g_cfg_valid_io3[] = {
   CIODummyNotify::cfgIdInitval(SObjectId::DTYPE_INT16, true, 1),
   0,
   CIODummyNotify::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 static uint32_t g_cfg_valid_io4[] = {
@@ -39,7 +44,7 @@ static uint32_t g_cfg_valid_io4[] = {
   CIODummyNotify::cfgIdInitval(SObjectId::DTYPE_UINT32, true, 1),
   0,
   CIODummyNotify::cfgInterval(false),
-  5000,
+  NOTIFY_INTERVAL_US,
 };
 
 // Callback counters
@@ -156,7 +161,7 @@ static void test_io_notifier_reg_multiple_callbacks_per_io()
 
   notifier.start();
   TEST_ASSERT_EQUAL(OK, mock4.start());
-  usleep(6000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(OK, mock4.stop());
   notifier.stop();
 
@@ -200,7 +205,7 @@ static void test_io_notifier_per_io_isolation()
   // Notify mock2 only.
 
   TEST_ASSERT_EQUAL(OK, mock2.start());
-  usleep(6000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(OK, mock2.stop());
 
   TEST_ASSERT_EQUAL(1, g_callback2_cntr);
@@ -343,7 +348,7 @@ static void test_io_notifier_skip_on_getdata_error()
   notifier.start();
   TEST_ASSERT_EQUAL(OK, reject.start());
   TEST_ASSERT_EQUAL(OK, mock4.start());
-  usleep(6000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(OK, reject.stop());
   TEST_ASSERT_EQUAL(OK, mock4.stop());
   notifier.stop();
@@ -405,7 +410,7 @@ static void test_io_notifier_applies_configured_thread_priority()
 
   TEST_ASSERT_EQUAL(OK, notifier.start());
   TEST_ASSERT_EQUAL(OK, mock4.start());
-  usleep(6000);
+  usleep(NOTIFY_WAIT_US);
   TEST_ASSERT_EQUAL(OK, mock4.stop());
   TEST_ASSERT_EQUAL(OK, notifier.stop());
 

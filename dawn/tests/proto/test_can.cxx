@@ -80,6 +80,10 @@ static constexpr auto CAN_NODE_IO3_START = (0x500);
 static int g_can_fd;
 static constexpr useconds_t CAN_NOTIFY_WAIT_US = 60000;
 
+// The simulated CAN moves frames from a periodic worker
+
+static constexpr useconds_t CAN_LOOPBACK_WAIT_US = 40000;
+
 //***************************************************************************
 // Description: manual notifier forwards dummy notifications to CAN tests.
 //***************************************************************************
@@ -955,7 +959,7 @@ static void test_proto_can_host_env()
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read_wait_id(fd, &msg, 1);
   TEST_ASSERT(ret > 0);
@@ -973,7 +977,7 @@ static void test_proto_can_host_env()
   ret = can_send(fd, &msg);
   TEST_ASSERT(ret > 0);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read_wait_id(g_can_fd, &msg, 1);
   TEST_ASSERT(ret > 0);
@@ -1086,7 +1090,7 @@ static void test_proto_can_push_bool()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_bool(dummy, notifier, false);
@@ -1118,7 +1122,7 @@ static void test_proto_can_push_uint8()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_u8(dummy, notifier, 1);
@@ -1156,7 +1160,7 @@ static void test_proto_can_push_uint16()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_u16(dummy, notifier, 0);
@@ -1188,7 +1192,7 @@ static void test_proto_can_push_uint32()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_u32(dummy, notifier, 0);
@@ -1220,7 +1224,7 @@ static void test_proto_can_push_uint64()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_u64(dummy, notifier, 0);
@@ -1267,7 +1271,7 @@ static void test_proto_can_push_three_bools()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   can_trigger_bool(dummy1, notifier, false);
@@ -1345,7 +1349,7 @@ static void test_proto_can_push_multigroup_routing()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_queue();
 
   // Trigger one IO in each group.
@@ -1387,7 +1391,7 @@ static void can_request_and_assert(uint32_t expected_id,
 
   // Drain RTR echo.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(0, msg.len);
@@ -1395,14 +1399,14 @@ static void can_request_and_assert(uint32_t expected_id,
 
   // Now the response.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(expected_id, msg.id);
   TEST_ASSERT_EQUAL(expected_len, msg.len);
   TEST_ASSERT_EQUAL(expected_byte0, msg.data[0]);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT_EQUAL(-EAGAIN, ret);
 }
@@ -1423,7 +1427,7 @@ static void can_request_unbound(uint32_t id)
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(0, msg.len);
@@ -1431,7 +1435,7 @@ static void can_request_unbound(uint32_t id)
 
   // No response should follow.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret < 0);
 }
@@ -1739,7 +1743,7 @@ static void test_proto_can_single_id_read_io1()
   can_setup_single_id(dummy1, dummy2, can);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   // Request IO1 by index 1.
@@ -1751,7 +1755,7 @@ static void test_proto_can_single_id_read_io1()
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(CAN_NODE_ID1 + CAN_NODE_IO1_START, msg.id);
@@ -1759,7 +1763,7 @@ static void test_proto_can_single_id_read_io1()
   TEST_ASSERT_EQUAL(0x80, msg.data[0]);
   TEST_ASSERT_EQUAL(1, msg.data[1]);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(CAN_NODE_ID1 + CAN_NODE_IO1_START, msg.id);
@@ -1791,7 +1795,7 @@ static void test_proto_can_single_id_read_io2_segmented()
   can_setup_single_id(dummy1, dummy2, can);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID1 + CAN_NODE_IO1_START;
@@ -1801,7 +1805,7 @@ static void test_proto_can_single_id_read_io2_segmented()
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(CAN_NODE_ID1 + CAN_NODE_IO1_START, msg.id);
@@ -1809,7 +1813,7 @@ static void test_proto_can_single_id_read_io2_segmented()
   TEST_ASSERT_EQUAL(0x80, msg.data[0]);
   TEST_ASSERT_EQUAL(2, msg.data[1]);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(CAN_NODE_ID1 + CAN_NODE_IO1_START, msg.id);
@@ -1817,7 +1821,7 @@ static void test_proto_can_single_id_read_io2_segmented()
   TEST_ASSERT_EQUAL(0x00, msg.data[0]);
   TEST_ASSERT_EQUAL(2, msg.data[1]);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(CAN_NODE_ID1 + CAN_NODE_IO1_START, msg.id);
@@ -1848,7 +1852,7 @@ static void test_proto_can_single_id_read_all()
   can_setup_single_id(dummy1, dummy2, can);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID1 + CAN_NODE_IO1_START;
@@ -1860,7 +1864,7 @@ static void test_proto_can_single_id_read_all()
 
   // Echo header.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(2, msg.len);
@@ -1869,7 +1873,7 @@ static void test_proto_can_single_id_read_all()
 
   // IO1 payload.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(3, msg.len);
@@ -1878,14 +1882,14 @@ static void test_proto_can_single_id_read_all()
 
   // IO2 segmented payload.
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(8, msg.len);
   TEST_ASSERT_EQUAL(0x00, msg.data[0]);
   TEST_ASSERT_EQUAL(2, msg.data[1]);
 
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
   TEST_ASSERT_EQUAL(4, msg.len);
@@ -1916,7 +1920,7 @@ static void test_proto_can_single_id_write_io2_segmented()
   can_setup_single_id(dummy1, dummy2, can);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   // First segment.
@@ -1977,7 +1981,7 @@ static void test_proto_can_single_id_write_all()
   can_setup_single_id(dummy1, dummy2, can);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START;
@@ -2040,7 +2044,7 @@ static void test_proto_can_read_seg()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   // data request
@@ -2110,7 +2114,7 @@ static void test_proto_can_read_seg_seek()
   can.setObjectMapItem(CAN_DESCIO1, &desc_io);
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   // Read request
@@ -2200,7 +2204,7 @@ static void test_proto_can_write_seg()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   // Segmented write (ISO-TP format)
@@ -2301,7 +2305,7 @@ static void test_proto_can_write_bools()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 0;
@@ -2309,14 +2313,14 @@ static void test_proto_can_write_bools()
   msg.data[0] = 0;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 1;
   msg.len = 1;
   msg.data[0] = 0x1;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 2;
   msg.len = 1;
@@ -2360,7 +2364,7 @@ static void test_proto_can_write_uint8()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 3;
@@ -2368,7 +2372,7 @@ static void test_proto_can_write_uint8()
   msg.data[0] = 0xff;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
@@ -2407,7 +2411,7 @@ static void test_proto_can_write_uint16()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 4;
@@ -2416,7 +2420,7 @@ static void test_proto_can_write_uint16()
   msg.data[1] = 0xde;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
@@ -2456,7 +2460,7 @@ static void test_proto_can_write_uint32()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 5;
@@ -2467,7 +2471,7 @@ static void test_proto_can_write_uint32()
   msg.data[3] = 0xef;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
@@ -2506,7 +2510,7 @@ static void test_proto_can_write_uint64()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 6;
@@ -2517,7 +2521,7 @@ static void test_proto_can_write_uint64()
     }
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
@@ -2557,7 +2561,7 @@ static void test_proto_can_write_u32_vector_uses_total_size()
 
   TEST_ASSERT_EQUAL(OK, can.init());
   TEST_ASSERT_EQUAL(OK, can.start());
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
   can_drain_n(100);
 
   msg.id = CAN_NODE_ID2 + CAN_NODE_IO1_START + 7;
@@ -2572,7 +2576,7 @@ static void test_proto_can_write_u32_vector_uses_total_size()
   msg.data[7] = 0xaa;
   ret = can_send(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
-  usleep(100);
+  usleep(CAN_LOOPBACK_WAIT_US);
 
   ret = can_read(g_can_fd, &msg);
   TEST_ASSERT(ret > 0);
